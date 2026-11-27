@@ -1,0 +1,822 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="royal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chanakya | Daily Study Progress & Team OS</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <!-- html2pdf.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <!-- Multi-Theme Consolidated CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="flex flex-col min-h-screen selection:bg-amber-500 selection:text-gray-950">
+
+  <!-- Top Navigation Bar -->
+    <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md px-4 lg:px-8 py-2.5 border-b">
+    <div class="max-w-7xl mx-auto flex flex-row items-center justify-between md:grid md:grid-cols-3 gap-2 py-0.5">
+      
+      <!-- Left: Brand Crest & Title -->
+      <div class="flex items-center space-x-3 cursor-pointer" onclick="window.app.switchTab('dashboard')">
+        <div class="flex items-center space-x-3">
+          <!-- Chanakya Crest Logo -->
+          <div class="w-10 h-10 rounded-xl overflow-hidden border border-amber-500/40 shadow-md flex-shrink-0 bg-gray-900 flex items-center justify-center">
+            <img 
+              src="https://lh3.googleusercontent.com/d/1ytfup2H5mKQi2VIWaJXErJNpb3UuH0fb" 
+              alt="Chanakya Crest" 
+              class="w-full h-full object-cover"
+              referrerpolicy="no-referrer"
+              onerror="this.onerror=null; this.src=''; this.parentNode.innerHTML='<span class=\'font-cinzel text-amber-500 font-bold text-base\'>चा</span>';"
+            />
+          </div>
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="font-cinzel text-lg font-bold tracking-wider text-amber-500">चाणक्य</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-500/10 text-amber-500 border border-amber-500/30">CHANAKYA</span>
+            </div>
+            <p class="text-[10px] opacity-75 font-medium">Discipline • Execution • Success</p>
+          </div>
+        </div>
+
+        <!-- Mobile Action Trigger -->
+        <div class="flex items-center space-x-2 md:hidden">
+          <button id="mobile-theme-btn" class="p-1.5 rounded-lg glass-panel text-xs" onclick="document.getElementById('theme-dropdown-menu').classList.toggle('hidden')">
+            🎨
+          </button>
+          <button class="px-2.5 py-1 rounded-lg bg-amber-500 text-gray-950 text-xs font-bold" onclick="document.getElementById('enroll-member-modal').classList.remove('hidden')">
+            + Enroll
+          </button>
+        </div>
+      </div>
+
+      <!-- Center: Navigation Tabs & Quick Actions (Centered) -->
+      <div class="hidden md:flex items-center justify-center space-x-2.5">
+        
+        <!-- Navigation Tabs -->
+        <nav class="flex items-center space-x-1 glass-panel p-1 rounded-xl">
+          <button class="nav-tab-btn flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border bg-amber-500/20 text-amber-500 border-amber-500/40 transition-all" data-tab="dashboard">
+            <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-tab-btn flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-transparent opacity-75 hover:opacity-100 transition-all" data-tab="calendar">
+            <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+            <span>Calendar</span>
+          </button>
+          <button class="nav-tab-btn flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-transparent opacity-75 hover:opacity-100 transition-all" data-tab="analytics">
+            <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
+            <span>Analytics</span>
+          </button>
+        </nav>
+
+        <!-- Interactive Theme Selector -->
+        <div class="relative">
+          <button id="theme-selector-btn" class="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-xl glass-panel text-xs font-semibold hover:border-amber-500/50 transition-all">
+            <span id="theme-icon">👑</span>
+            <span id="theme-name" class="hidden xl:inline">Royal Obsidian</span>
+            <i data-lucide="chevron-down" class="w-3 h-3 opacity-60"></i>
+          </button>
+
+          <div id="theme-dropdown-menu" class="hidden absolute right-0 mt-2 w-52 rounded-2xl glass-dropdown p-2 shadow-2xl z-50 animate-fade-in">
+            <div class="px-2 py-1 border-b border-gray-700/40 mb-1">
+              <span class="text-[10px] font-bold opacity-60 uppercase tracking-wider">Select Theme</span>
+            </div>
+            <button class="theme-option w-full flex items-center space-x-2.5 p-2 rounded-lg text-xs text-left hover:bg-amber-500/10" data-theme="royal">
+              <span class="w-3.5 h-3.5 rounded-full bg-amber-500"></span>
+              <div><p class="font-semibold">👑 Royal Obsidian</p><p class="text-[10px] opacity-60">Dark & Gold</p></div>
+            </button>
+            <button class="theme-option w-full flex items-center space-x-2.5 p-2 rounded-lg text-xs text-left hover:bg-amber-500/10" data-theme="light">
+              <span class="w-3.5 h-3.5 rounded-full bg-slate-200 border"></span>
+              <div><p class="font-semibold">📜 Ivory Scholar</p><p class="text-[10px] opacity-60">Academic Light</p></div>
+            </button>
+            <button class="theme-option w-full flex items-center space-x-2.5 p-2 rounded-lg text-xs text-left hover:bg-amber-500/10" data-theme="violet">
+              <span class="w-3.5 h-3.5 rounded-full bg-purple-600"></span>
+              <div><p class="font-semibold">🌌 Midnight Violet</p><p class="text-[10px] opacity-60">Cosmic Purple</p></div>
+            </button>
+            <button class="theme-option w-full flex items-center space-x-2.5 p-2 rounded-lg text-xs text-left hover:bg-amber-500/10" data-theme="emerald">
+              <span class="w-3.5 h-3.5 rounded-full bg-emerald-600"></span>
+              <div><p class="font-semibold">🌿 Emerald Zen</p><p class="text-[10px] opacity-60">Focus Green</p></div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Export PDF Report -->
+        <button id="export-pdf-nav-btn" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-gray-950 font-bold text-xs shadow-md shadow-amber-500/20 transition-all">
+          <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+          <span>Export PDF</span>
+        </button>
+
+      </div>
+
+      <!-- Right: Active Member Switcher Dropdown (Right-Aligned) -->
+      <div class="relative flex justify-end">
+        <button id="current-user-btn" class="flex items-center space-x-2 px-3 py-1.5 rounded-xl glass-panel hover:border-amber-500/50 transition-all">
+          <span id="current-user-avatar" class="w-6 h-6 rounded-full bg-amber-500 text-gray-950 flex items-center justify-center font-bold text-[10px] shadow">
+            SK
+          </span>
+          <div class="text-left">
+            <p id="current-user-name" class="text-xs font-semibold leading-none truncate max-w-[130px]">Sandeep Kumar</p>
+            <p id="current-user-role" class="text-[9px] opacity-60 mt-0.5">Team Lead</p>
+          </div>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-60 ml-0.5"></i>
+        </button>
+
+        <!-- Dropdown Menu -->
+        <div id="user-dropdown-menu" class="hidden absolute right-0 mt-2 w-64 rounded-2xl glass-dropdown p-2 shadow-2xl z-50 animate-fade-in">
+          <div class="px-2 py-1.5 border-b border-gray-700/40 mb-1 flex items-center justify-between">
+            <span class="text-[10px] font-bold opacity-60 uppercase tracking-wider">Select Teammate</span>
+            <button id="open-enroll-modal-btn" class="text-[10px] text-amber-500 font-bold hover:underline flex items-center space-x-1">
+              <span>+ Enroll Member</span>
+            </button>
+          </div>
+          
+          <div id="members-dropdown-list" class="space-y-1 max-h-56 overflow-y-auto">
+            <!-- Dynamically populated with Sandeep Kumar, Yasaswini, Geethanjali, Harshitha -->
+          </div>
+
+          <div class="pt-2 mt-2 border-t border-gray-700/40 px-2 flex justify-between text-[11px] opacity-60">
+            <span>Isolated local data</span>
+            <span class="text-emerald-500 font-medium">Auto-saved</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Mobile Navigation Tab Bar -->
+    <div class="flex md:hidden justify-around mt-2 pt-2 border-t border-gray-800/40">
+      <button class="nav-tab-btn flex flex-col items-center py-1 text-amber-500 text-[10px] font-medium" data-tab="dashboard">
+        <i data-lucide="layout-dashboard" class="w-4 h-4 mb-0.5"></i>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-tab-btn flex flex-col items-center py-1 opacity-70 text-[10px] font-medium" data-tab="calendar">
+        <i data-lucide="calendar" class="w-4 h-4 mb-0.5"></i>
+        <span>Calendar</span>
+      </button>
+      <button class="nav-tab-btn flex flex-col items-center py-1 opacity-70 text-[10px] font-medium" data-tab="analytics">
+        <i data-lucide="bar-chart-3" class="w-4 h-4 mb-0.5"></i>
+        <span>Analytics</span>
+      </button>
+      <button class="flex flex-col items-center py-1 text-amber-500 text-[10px] font-medium" onclick="window.app.pdf.openExportModal()">
+        <i data-lucide="file-down" class="w-4 h-4 mb-0.5"></i>
+        <span>PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto px-4 lg:px-8 py-5 flex-1 w-full space-y-5">
+
+    <!-- Chanakya Neeti Wisdom Hero Card -->
+    <section class="glass-panel-gold rounded-2xl p-4 md:p-5 relative overflow-hidden">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="space-y-1.5 flex-1">
+          <div class="flex items-center space-x-2">
+            <span class="text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-500 border border-amber-500/40">
+              चाणक्य नीति • Chanakya Neeti
+            </span>
+            <span id="chanakya-theme" class="text-[10px] opacity-75 font-medium">Value of Knowledge</span>
+          </div>
+
+          <p id="chanakya-sanskrit" class="font-cinzel text-base md:text-lg text-amber-500 font-semibold tracking-wide leading-relaxed">
+            "कामधेनुगुणा विद्या ह्यकाले फलदायिनी।"
+          </p>
+
+          <p id="chanakya-english" class="text-xs md:text-sm opacity-90 font-sans italic">
+            "Learning is like a cow of desire (Kamadhenu); it yields fruit in unseasonable times."
+          </p>
+
+          <p id="chanakya-context" class="text-[11px] text-amber-500 font-medium">
+            Cultivate knowledge relentlessly, for it is your ultimate refuge.
+          </p>
+        </div>
+
+        <div>
+          <button id="next-quote-btn" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl glass-panel hover:border-amber-500 text-xs font-semibold transition-all">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i>
+            <span>Next Wisdom</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Stats Metric Ribbon -->
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div class="glass-panel p-3.5 rounded-2xl flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500">
+          <i data-lucide="clock" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <p class="text-[10px] font-medium opacity-70">Total Time Invested</p>
+          <h3 id="stat-total-hours" class="text-lg font-bold font-mono-code">0.0 hrs</h3>
+        </div>
+      </div>
+
+      <div class="glass-panel p-3.5 rounded-2xl flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-500">
+          <i data-lucide="flame" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <p class="text-[10px] font-medium opacity-70">Today's Progress</p>
+          <h3 id="stat-today-hours" class="text-lg font-bold font-mono-code">0.0 hrs</h3>
+        </div>
+      </div>
+
+      <div class="glass-panel p-3.5 rounded-2xl flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
+          <i data-lucide="zap" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <p class="text-[10px] font-medium opacity-70">Momentum Streak</p>
+          <h3 id="stat-streak" class="text-lg font-bold font-mono-code text-emerald-500">0 Days</h3>
+        </div>
+      </div>
+
+      <div class="glass-panel p-3.5 rounded-2xl flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-500">
+          <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <p class="text-[10px] font-medium opacity-70">Completed Sessions</p>
+          <h3 id="stat-total-sessions" class="text-lg font-bold font-mono-code">0</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- Focus Areas Quick Grid -->
+    <section>
+      <div class="flex items-center justify-between mb-2.5">
+        <h2 class="text-xs font-bold opacity-75 uppercase tracking-wider flex items-center space-x-2">
+          <span>7 Subject Focus Areas</span>
+          <span class="text-[10px] opacity-60">(Click to filter logs)</span>
+        </h2>
+      </div>
+      <div id="category-quick-cards" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2.5">
+        <!-- Dynamically rendered -->
+      </div>
+    </section>
+
+    <!-- TAB 1: DASHBOARD (Split View: Milestones & Target Queue + Daily Logs) -->
+    <section id="panel-dashboard" class="tab-content-panel space-y-4">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        
+        <!-- Left Side: Major Milestones & Target Queue (5 cols) -->
+        <div class="lg:col-span-5 space-y-4">
+          
+          <!-- Major Milestones Card -->
+          <div class="glass-panel p-4 rounded-2xl space-y-3">
+            <div class="flex items-center justify-between border-b border-gray-700/40 pb-2.5">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-amber-500 flex items-center space-x-1.5">
+                  <i data-lucide="flag" class="w-3.5 h-3.5"></i>
+                  <span>Major Milestones</span>
+                </h3>
+                <p class="text-[10px] opacity-60">Key project, semester & curriculum benchmarks</p>
+              </div>
+              <button id="open-milestone-modal-btn" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-500 text-xs font-bold transition-all">
+                + Milestone
+              </button>
+            </div>
+
+            <!-- Milestones Feed -->
+            <div id="milestones-feed-list" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Target Queue (Next Pledged Goals) -->
+          <div class="glass-panel p-4 rounded-2xl space-y-3">
+            <div class="flex items-center justify-between border-b border-gray-700/40 pb-2.5">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider flex items-center space-x-1.5">
+                  <i data-lucide="target" class="w-3.5 h-3.5 text-blue-500"></i>
+                  <span>Target Queue</span>
+                </h3>
+                <p class="text-[10px] opacity-60">Immediate pledged tasks from daily check-ins</p>
+              </div>
+              <span id="target-count-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-500 border border-blue-500/30">0 Tasks</span>
+            </div>
+
+            <!-- Quick Add Target -->
+            <form id="add-target-form" class="flex space-x-2">
+              <input 
+                type="text" 
+                id="new-target-input" 
+                placeholder="Pledge next study target..." 
+                required
+                class="flex-1 px-3 py-1.5 rounded-xl border text-xs focus:outline-none focus:border-amber-500"
+              >
+              <button type="submit" class="px-3 py-1.5 rounded-xl bg-blue-500 hover:bg-blue-400 text-gray-950 font-bold text-xs">
+                Add
+              </button>
+            </form>
+
+            <div id="target-queue-list" class="space-y-1.5 max-h-[220px] overflow-y-auto">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Side: Daily Study Logs & Check-In (7 cols) -->
+        <div class="lg:col-span-7 space-y-4">
+          
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 glass-panel p-3 rounded-2xl">
+            <div id="category-filter-chips" class="flex flex-wrap gap-1.5 overflow-x-auto">
+              <!-- Category chips -->
+            </div>
+
+            <div class="flex items-center space-x-2">
+              <div class="relative flex-1 sm:w-44">
+                <i data-lucide="search" class="w-3 h-3 absolute left-2.5 top-1/2 -translate-y-1/2 opacity-50"></i>
+                <input 
+                  id="entries-search-input" 
+                  type="text" 
+                  placeholder="Search logs..." 
+                  class="w-full pl-7 pr-2.5 py-1 rounded-xl text-xs focus:outline-none focus:border-amber-500"
+                >
+              </div>
+
+              <button id="open-add-entry-btn" class="flex items-center space-x-1 px-3 py-1.5 bg-amber-500 hover:bg-amber-400 text-gray-950 rounded-xl text-xs font-bold shadow-md shadow-amber-500/20 whitespace-nowrap">
+                <i data-lucide="plus" class="w-3.5 h-3.5 stroke-[3]"></i>
+                <span>Log Check-In</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between px-1">
+            <span id="entries-count-label" class="text-xs opacity-75 font-medium">Showing study logs</span>
+            <span class="text-xs opacity-60" id="active-member-status-label">Active: Sandeep Kumar</span>
+          </div>
+
+          <div id="study-entries-container" class="space-y-2.5">
+            <!-- Dynamically populated -->
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- TAB 2: INTERACTIVE CALENDAR -->
+    <section id="panel-calendar" class="tab-content-panel hidden space-y-4">
+      <div class="glass-panel p-5 rounded-2xl space-y-4">
+        
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 border-b border-gray-700/40 pb-4">
+          <div class="flex items-center space-x-3">
+            <div class="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-500">
+              <i data-lucide="calendar" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 id="cal-month-year-label" class="text-lg font-bold font-cinzel">Month Year</h2>
+              <p class="text-xs opacity-70">Click any date to inspect progress or attach key notes & reminders</p>
+            </div>
+          </div>
+
+          <div class="flex items-center space-x-2">
+            <button id="cal-prev-month" class="p-1.5 rounded-lg glass-panel hover:border-amber-500">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <button id="cal-today-btn" class="px-3 py-1 rounded-lg glass-panel text-xs font-semibold text-amber-500 hover:border-amber-500">
+              Today
+            </button>
+            <button id="cal-next-month" class="p-1.5 rounded-lg glass-panel hover:border-amber-500">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-7 gap-2 text-center text-xs font-bold opacity-75 uppercase tracking-wider">
+          <div class="text-red-500">Sun</div>
+          <div>Mon</div>
+          <div>Tue</div>
+          <div>Wed</div>
+          <div>Thu</div>
+          <div>Fri</div>
+          <div class="text-amber-500">Sat</div>
+        </div>
+
+        <div id="calendar-grid" class="grid grid-cols-7 gap-2">
+          <!-- Dynamically populated -->
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between text-xs opacity-75 pt-3 border-t border-gray-700/40 gap-2">
+          <div class="flex items-center space-x-4">
+            <span class="flex items-center space-x-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>
+              <span>Study Hours Indicator</span>
+            </span>
+            <span class="flex items-center space-x-1.5">
+              <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-500 text-[10px] border border-amber-500/40 font-bold">🔔 Note</span>
+              <span>Things to Remember</span>
+            </span>
+          </div>
+          <span class="text-[11px] opacity-60 italic">Click on any date to inspect details or attach key reminders</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 3: ANALYTICS & TRENDS -->
+    <section id="panel-analytics" class="tab-content-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="glass-panel p-5 rounded-2xl flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-4 border-b border-gray-700/40 pb-3">
+            <div>
+              <h3 class="text-sm font-bold uppercase tracking-wider">Focus Area Distribution</h3>
+              <p class="text-xs opacity-70">Total study hours partitioned across your 7 areas</p>
+            </div>
+            <i data-lucide="pie-chart" class="w-4 h-4 text-amber-500"></i>
+          </div>
+
+          <div class="relative h-64 flex items-center justify-center">
+            <canvas id="category-doughnut-chart"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-panel p-5 rounded-2xl flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-4 border-b border-gray-700/40 pb-3">
+            <div>
+              <h3 class="text-sm font-bold uppercase tracking-wider">Weekly Momentum (Last 7 Days)</h3>
+              <p class="text-xs opacity-70">Daily logged effort to maintain consistency</p>
+            </div>
+            <i data-lucide="trending-up" class="w-4 h-4 text-amber-500"></i>
+          </div>
+
+          <div class="relative h-64 flex items-center justify-center">
+            <canvas id="weekly-bar-chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer with Backup/Restore -->
+  <footer class="border-t py-4 px-4 lg:px-8 mt-auto">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs opacity-75">
+      <div class="flex items-center space-x-2">
+        <span class="font-cinzel text-amber-500 font-bold">CHANAKYA</span>
+        <span>•</span>
+        <span>Team: Sandeep Kumar, Yasaswini, Geethanjali, Harshitha</span>
+      </div>
+
+      <div class="flex items-center space-x-3">
+        <button id="backup-json-btn" class="flex items-center space-x-1 hover:text-amber-500">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>Backup JSON</span>
+        </button>
+        <span>|</span>
+        <button id="import-json-btn" class="flex items-center space-x-1 hover:text-amber-500">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+          <span>Import JSON</span>
+        </button>
+        <input type="file" id="import-json-file-input" accept=".json" class="hidden">
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. ENROLL TEAM MEMBER MODAL -->
+  <div id="enroll-member-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 animate-fade-in">
+    <div class="glass-panel w-full max-w-sm rounded-2xl p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-gray-700/40 pb-2">
+        <h3 class="text-sm font-bold flex items-center space-x-2">
+          <i data-lucide="user-plus" class="w-4 h-4 text-amber-500"></i>
+          <span>Enroll New Teammate</span>
+        </h3>
+        <button id="close-enroll-modal-btn" class="opacity-60 hover:opacity-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="enroll-member-form" class="space-y-3 text-xs">
+        <div>
+          <label class="block opacity-75 font-semibold mb-1">Teammate Full Name</label>
+          <input type="text" id="new-member-name" required placeholder="e.g., Sravan, Kavya..." class="w-full px-3 py-2 rounded-xl border focus:outline-none focus:border-amber-500">
+        </div>
+
+        <div>
+          <label class="block opacity-75 font-semibold mb-1">Department / Specialization</label>
+          <input type="text" id="new-member-dept" required placeholder="e.g., B.Tech ECE, VLSI Design, CAT..." class="w-full px-3 py-2 rounded-xl border focus:outline-none focus:border-amber-500">
+        </div>
+
+        <div>
+          <label class="block opacity-75 font-semibold mb-1">Avatar Theme Color</label>
+          <div class="flex items-center space-x-2 pt-1">
+            <label class="cursor-pointer"><input type="radio" name="memberColor" value="#f59e0b" checked class="hidden peer"><span class="w-6 h-6 rounded-full bg-amber-500 block peer-checked:ring-2 peer-checked:ring-white"></span></label>
+            <label class="cursor-pointer"><input type="radio" name="memberColor" value="#a855f7" class="hidden peer"><span class="w-6 h-6 rounded-full bg-purple-500 block peer-checked:ring-2 peer-checked:ring-white"></span></label>
+            <label class="cursor-pointer"><input type="radio" name="memberColor" value="#38bdf8" class="hidden peer"><span class="w-6 h-6 rounded-full bg-sky-400 block peer-checked:ring-2 peer-checked:ring-white"></span></label>
+            <label class="cursor-pointer"><input type="radio" name="memberColor" value="#ec4899" class="hidden peer"><span class="w-6 h-6 rounded-full bg-pink-500 block peer-checked:ring-2 peer-checked:ring-white"></span></label>
+            <label class="cursor-pointer"><input type="radio" name="memberColor" value="#10b981" class="hidden peer"><span class="w-6 h-6 rounded-full bg-emerald-500 block peer-checked:ring-2 peer-checked:ring-white"></span></label>
+            <label class="cursor-pointer"><input type="radio" name="memberColor" value="#f97316" class="hidden peer"><span class="w-6 h-6 rounded-full bg-orange-500 block peer-checked:ring-2 peer-checked:ring-white"></span></label>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-gray-950 font-bold text-xs transition-all shadow-md">
+          Enroll Teammate
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. ADD MILESTONE MODAL -->
+  <div id="milestone-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 animate-fade-in">
+    <div class="glass-panel w-full max-w-md rounded-2xl p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-gray-700/40 pb-2">
+        <h3 class="text-sm font-bold flex items-center space-x-2">
+          <i data-lucide="flag" class="w-4 h-4 text-amber-500"></i>
+          <span>Add Major Milestone</span>
+        </h3>
+        <button id="close-milestone-modal-btn" class="opacity-60 hover:opacity-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="new-milestone-form" class="space-y-3 text-xs">
+        <div>
+          <label class="block opacity-75 font-semibold mb-1">Milestone Benchmark Title</label>
+          <input type="text" id="ms-title-input" required placeholder="e.g., Complete VLSI Verilog Project, CAT Quant syllabus..." class="w-full px-3 py-2 rounded-xl border focus:outline-none focus:border-amber-500">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block opacity-75 font-semibold mb-1">Owner / Lead</label>
+            <select id="ms-owner-select" class="w-full px-3 py-2 rounded-xl border focus:outline-none focus:border-amber-500 font-semibold">
+              <option value="cohort">Joint Cohort Effort</option>
+              <!-- Teammates will populate dynamically -->
+            </select>
+          </div>
+          <div>
+            <label class="block opacity-75 font-semibold mb-1">Target Due Date</label>
+            <input type="date" id="ms-date-input" class="w-full px-3 py-2 rounded-xl border focus:outline-none focus:border-amber-500">
+          </div>
+        </div>
+
+        <div>
+          <label class="block opacity-75 font-semibold mb-1">Initial Completion: <span id="ms-progress-val">0</span>%</label>
+          <input type="range" id="ms-progress-range" min="0" max="100" value="0" class="w-full cursor-pointer accent-amber-500" oninput="document.getElementById('ms-progress-val').textContent = this.value">
+        </div>
+
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-gray-950 font-bold text-xs transition-all shadow-md">
+          Create Milestone
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. LOG STUDY PROGRESS / CHECK-IN MODAL -->
+  <div id="add-entry-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4 animate-fade-in">
+    <div class="glass-panel w-full max-w-lg rounded-2xl p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-gray-700/40 pb-3">
+        <div class="flex items-center space-x-2.5">
+          <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-500 flex items-center justify-center">
+            <i data-lucide="edit-3" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold">Log Daily Check-In</h3>
+            <p class="text-[11px] opacity-70">Record today's topics, duration, and key notes</p>
+          </div>
+        </div>
+        <button id="close-add-entry-modal-btn" class="opacity-60 hover:opacity-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="add-entry-form" class="space-y-3.5 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block opacity-75 font-semibold mb-1">Date</label>
+            <input type="date" id="entry-date" required class="w-full px-3 py-2 rounded-xl border focus:outline-none focus:border-amber-500">
+          </div>
+          <div>
+            <label class="block opacity-75 font-semibold mb-1">Focus Area / Subject</label>
+            <select id="entry-category" required class="w-full px-3 py-2 rounded-xl border focus:outline-none focus:border-amber-500 font-semibold">
+              <option value="VLSI">VLSI (Semiconductors, RTL, Verilog)</option>
+              <option value="Semester">Semester (Coursework, Core Subjects)</option>
+              <option value="CAT">CAT (Quant, DILR, VARC)</option>
+              <option value="Puranas">Puranas (Spiritual Texts & Philosophy)</option>
+              <option value="English">English (Vocabulary, Reading, Writing)</option>
+              <option value="Project">Project (Implementation, Code, Tests)</option>
+              <option value="Others">Others (General Aptitude, Hobbies)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block opacity-75 font-semibold mb-1">Topic / Milestone Covered</label>
+          <input type="text" id="entry-topic" required placeholder="e.g., CMOS inverter, DILR matrix set, Verilog testbench..." class="w-full px-3 py-2 rounded-xl border focus:outline-none focus:border-amber-500">
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block opacity-75 font-semibold mb-1">Hours</label>
+            <input type="number" id="entry-hours" min="0" max="24" value="1" required class="w-full px-3 py-2 rounded-xl border focus:outline-none focus:border-amber-500 font-mono-code">
+          </div>
+          <div>
+            <label class="block opacity-75 font-semibold mb-1">Minutes</label>
+            <input type="number" id="entry-minutes" min="0" max="59" step="5" value="0" class="w-full px-3 py-2 rounded-xl border focus:outline-none focus:border-amber-500 font-mono-code">
+          </div>
+          <div>
+            <label class="block opacity-75 font-semibold mb-1">Status</label>
+            <select id="entry-status" class="w-full px-3 py-2 rounded-xl border focus:outline-none focus:border-amber-500">
+              <option value="Completed">Completed</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Milestone Reached">Milestone Reached</option>
+              <option value="Needs Revision">Needs Revision</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block opacity-75 font-semibold mb-1">Key Takeaways / Formulas / Summary Notes</label>
+          <textarea id="entry-notes" rows="3" placeholder="Write key equations, problem insights, or conceptual breakthroughs..." class="w-full px-3 py-2 rounded-xl border focus:outline-none focus:border-amber-500"></textarea>
+        </div>
+
+        <div>
+          <label class="block opacity-75 font-semibold mb-1">Focus Level</label>
+          <select id="entry-rating" class="w-full px-3 py-2 rounded-xl border text-amber-500 font-semibold focus:outline-none focus:border-amber-500">
+            <option value="5">★★★★★ Exceptional Flow</option>
+            <option value="4">★★★★☆ Solid & Productive</option>
+            <option value="3">★★★☆☆ Moderate</option>
+            <option value="2">★★☆☆☆ Distracted</option>
+            <option value="1">★☆☆☆☆ Low Focus</option>
+          </select>
+        </div>
+
+        <div class="pt-1">
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-gray-950 font-bold text-xs shadow-lg shadow-amber-500/20 transition-all flex items-center justify-center space-x-1.5">
+            <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
+            <span>Save Progress Record</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. DAY DETAIL & CALENDAR NOTES MODAL -->
+  <div id="day-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 animate-fade-in">
+    <div class="glass-panel w-full max-w-2xl rounded-2xl p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-gray-700/40 pb-3">
+        <div class="flex items-center space-x-2.5">
+          <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-500 flex items-center justify-center">
+            <i data-lucide="calendar" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 id="modal-day-title" class="text-sm font-bold font-cinzel">Selected Date</h3>
+            <p class="text-[11px] opacity-70">Study records & key reminders for this date</p>
+          </div>
+        </div>
+        <button id="close-day-detail-modal-btn" class="opacity-60 hover:opacity-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="flex justify-between items-center glass-panel p-3 rounded-xl">
+        <span class="text-xs font-medium">Want to log study hours for this day?</span>
+        <button id="modal-add-entry-for-day-btn" class="px-3 py-1 bg-amber-500 hover:bg-amber-400 text-gray-950 rounded-lg text-xs font-bold transition-all">
+          + Log Progress
+        </button>
+      </div>
+
+      <div class="space-y-2">
+        <h4 class="text-xs font-bold opacity-75 uppercase tracking-wider">Completed Study Sessions</h4>
+        <div id="modal-day-entries-list" class="space-y-2">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <div class="space-y-3 pt-3 border-t border-gray-700/40">
+        <h4 class="text-xs font-bold text-amber-500 uppercase tracking-wider flex items-center space-x-1.5">
+          <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+          <span>Things to Remember & Reminders</span>
+        </h4>
+
+        <div id="modal-day-notes-list" class="space-y-2">
+          <!-- Dynamically populated -->
+        </div>
+
+        <form id="add-calendar-note-form" class="glass-panel p-3.5 rounded-xl space-y-2.5">
+          <input type="hidden" id="new-note-date">
+          <p class="text-[11px] font-bold">Add Key Note or Reminder for this Date:</p>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+            <div class="sm:col-span-2">
+              <input type="text" id="new-note-title" required placeholder="Reminder title (e.g. Revise VLSI timing, CAT Mock...)" class="w-full px-3 py-1.5 rounded-lg border focus:outline-none focus:border-amber-500">
+            </div>
+            <div>
+              <select id="new-note-priority" class="w-full px-3 py-1.5 rounded-lg border focus:outline-none focus:border-amber-500">
+                <option value="High">High Priority</option>
+                <option value="Medium" selected>Medium Priority</option>
+                <option value="Low">Low Priority</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+            <div class="sm:col-span-2">
+              <input type="text" id="new-note-details" placeholder="Details, target chapters, or page numbers..." class="w-full px-3 py-1.5 rounded-lg border focus:outline-none focus:border-amber-500">
+            </div>
+            <div>
+              <select id="new-note-category" class="w-full px-3 py-1.5 rounded-lg border focus:outline-none focus:border-amber-500">
+                <option value="General">General Note</option>
+                <option value="VLSI">VLSI</option>
+                <option value="Semester">Semester</option>
+                <option value="CAT">CAT</option>
+                <option value="Puranas">Puranas</option>
+                <option value="English">English</option>
+                <option value="Project">Project</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-1.5 rounded-lg glass-panel hover:border-amber-500 text-amber-500 font-semibold text-xs flex items-center justify-center space-x-1">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>Add to Calendar</span>
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 5. EXPORT PDF REPORT MODAL & PREVIEW -->
+  <div id="pdf-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-fade-in">
+    <div class="glass-panel w-full max-w-4xl rounded-2xl p-6 space-y-4 shadow-2xl max-h-[92vh] flex flex-col">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 border-b border-gray-700/40 pb-3">
+        <div class="flex items-center space-x-2.5">
+          <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-500 flex items-center justify-center">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold">Export Study Progress to PDF</h3>
+            <p class="text-[11px] opacity-70">Complete portfolio report with milestones, hours & study logs</p>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-2">
+          <select id="pdf-filter-range" class="px-2.5 py-1.5 rounded-lg border text-xs">
+            <option value="ALL">All Time</option>
+            <option value="THIS_MONTH">This Month</option>
+            <option value="30D">Last 30 Days</option>
+            <option value="7D">Last 7 Days</option>
+          </select>
+
+          <select id="pdf-filter-category" class="px-2.5 py-1.5 rounded-lg border text-xs">
+            <option value="ALL">All Subjects</option>
+            <option value="VLSI">VLSI Only</option>
+            <option value="Semester">Semester Only</option>
+            <option value="CAT">CAT Only</option>
+            <option value="Puranas">Puranas Only</option>
+            <option value="English">English Only</option>
+            <option value="Project">Project Only</option>
+            <option value="Others">Others Only</option>
+          </select>
+
+          <button id="download-pdf-btn" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-gray-950 font-bold text-xs shadow transition-all">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Download PDF</span>
+          </button>
+
+          <button id="print-pdf-btn" class="p-1.5 rounded-xl glass-panel text-xs" title="Print Directly">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+          </button>
+
+          <button id="close-pdf-modal-btn" class="opacity-60 hover:opacity-100 p-1.5">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto glass-panel p-4 rounded-xl">
+        <div id="pdf-preview-content" class="shadow-2xl">
+          <!-- Dynamically rendered -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Single consolidated application script -->
+  <script src="app.js"></script>
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,259 @@
+/* Multi-Theme Interactive Styling for Abhyasa Daily Study Tracker */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap');
+
+/* --- 1. THEME PALETTES & VARIABLES --- */
+
+/* Theme 1: Royal Obsidian (Default Dark & Imperial Amber) */
+:root, [data-theme="royal"] {
+  --bg-body: #0b0f19;
+  --bg-header: rgba(11, 15, 25, 0.92);
+  --bg-card: rgba(17, 24, 39, 0.75);
+  --bg-card-hover: rgba(30, 41, 59, 0.85);
+  --bg-gold-hero: linear-gradient(135deg, rgba(245, 158, 11, 0.09) 0%, rgba(17, 24, 39, 0.88) 100%);
+  --bg-input: #111827;
+  --border-color: rgba(255, 255, 255, 0.09);
+  --border-gold: rgba(245, 158, 11, 0.35);
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-subtle: #64748b;
+  --accent-primary: #f59e0b;
+  --accent-primary-hover: #d97706;
+  --accent-text: #111827;
+  --cal-cell-bg: rgba(17, 24, 39, 0.8);
+  --cal-cell-other: rgba(15, 23, 42, 0.3);
+  --chart-grid: rgba(255, 255, 255, 0.06);
+  --chart-text: #94a3b8;
+  --dropdown-bg: rgba(15, 23, 42, 0.96);
+  --progress-bg: rgba(255, 255, 255, 0.08);
+}
+
+/* Theme 2: Ivory Scholar (Clean, Crisp Daylight Academic Light Mode) */
+[data-theme="light"] {
+  --bg-body: #f8fafc;
+  --bg-header: rgba(255, 255, 255, 0.94);
+  --bg-card: #ffffff;
+  --bg-card-hover: #f1f5f9;
+  --bg-gold-hero: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+  --bg-input: #ffffff;
+  --border-color: #e2e8f0;
+  --border-gold: #f59e0b;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-subtle: #94a3b8;
+  --accent-primary: #d97706;
+  --accent-primary-hover: #b45309;
+  --accent-text: #ffffff;
+  --cal-cell-bg: #ffffff;
+  --cal-cell-other: #f1f5f9;
+  --chart-grid: rgba(0, 0, 0, 0.06);
+  --chart-text: #475569;
+  --dropdown-bg: #ffffff;
+  --progress-bg: #e2e8f0;
+}
+
+/* Theme 3: Midnight Violet (Cosmic Cyberpunk / Deep Indigo) */
+[data-theme="violet"] {
+  --bg-body: #0d0b1a;
+  --bg-header: rgba(13, 11, 26, 0.94);
+  --bg-card: rgba(24, 18, 43, 0.75);
+  --bg-card-hover: rgba(38, 28, 68, 0.85);
+  --bg-gold-hero: linear-gradient(135deg, rgba(168, 85, 247, 0.15) 0%, rgba(24, 18, 43, 0.9) 100%);
+  --bg-input: #1a1330;
+  --border-color: rgba(168, 85, 247, 0.2);
+  --border-gold: rgba(192, 132, 252, 0.5);
+  --text-main: #f5f3ff;
+  --text-muted: #c4b5fd;
+  --text-subtle: #7c6f9f;
+  --accent-primary: #a855f7;
+  --accent-primary-hover: #9333ea;
+  --accent-text: #ffffff;
+  --cal-cell-bg: rgba(24, 18, 43, 0.85);
+  --cal-cell-other: rgba(15, 11, 28, 0.4);
+  --chart-grid: rgba(168, 85, 247, 0.1);
+  --chart-text: #c4b5fd;
+  --dropdown-bg: rgba(20, 15, 36, 0.98);
+  --progress-bg: rgba(168, 85, 247, 0.15);
+}
+
+/* Theme 4: Forest Zen (Deep Spruce & Calm Emerald Focus) */
+[data-theme="emerald"] {
+  --bg-body: #061412;
+  --bg-header: rgba(6, 20, 18, 0.94);
+  --bg-card: rgba(12, 35, 32, 0.75);
+  --bg-card-hover: rgba(18, 52, 48, 0.85);
+  --bg-gold-hero: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(12, 35, 32, 0.9) 100%);
+  --bg-input: #0a211e;
+  --border-color: rgba(16, 185, 129, 0.22);
+  --border-gold: rgba(52, 211, 153, 0.5);
+  --text-main: #ecfdf5;
+  --text-muted: #a7f3d0;
+  --text-subtle: #4d7c6f;
+  --accent-primary: #10b981;
+  --accent-primary-hover: #059669;
+  --accent-text: #ffffff;
+  --cal-cell-bg: rgba(12, 35, 32, 0.85);
+  --cal-cell-other: rgba(6, 20, 18, 0.4);
+  --chart-grid: rgba(16, 185, 129, 0.1);
+  --chart-text: #a7f3d0;
+  --dropdown-bg: rgba(8, 26, 24, 0.98);
+  --progress-bg: rgba(16, 185, 129, 0.15);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+header {
+  background-color: var(--bg-header) !important;
+  border-color: var(--border-color) !important;
+}
+
+footer {
+  background-color: var(--bg-body) !important;
+  border-color: var(--border-color) !important;
+}
+
+.font-cinzel {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.font-mono-code {
+  font-family: 'Fira Code', monospace;
+}
+
+/* Glass Panels */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.15);
+  transition: all 0.25s ease;
+}
+
+.glass-panel-gold {
+  background: var(--bg-gold-hero);
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 10px 30px -10px rgba(245, 158, 11, 0.15);
+  transition: all 0.25s ease;
+}
+
+.glass-dropdown {
+  background: var(--dropdown-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+}
+
+/* Inputs, Textareas, Selects */
+input, select, textarea {
+  background-color: var(--bg-input) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-color) !important;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent-primary) !important;
+}
+
+/* Category Badges */
+.badge-vlsi { background: rgba(56, 189, 248, 0.15); color: #0284c7; border: 1px solid rgba(56, 189, 248, 0.35); }
+.badge-semester { background: rgba(168, 85, 247, 0.15); color: #9333ea; border: 1px solid rgba(168, 85, 247, 0.35); }
+.badge-cat { background: rgba(249, 115, 22, 0.15); color: #ea580c; border: 1px solid rgba(249, 115, 22, 0.35); }
+.badge-puranas { background: rgba(234, 179, 8, 0.15); color: #ca8a04; border: 1px solid rgba(234, 179, 8, 0.35); }
+.badge-english { background: rgba(16, 185, 129, 0.15); color: #059669; border: 1px solid rgba(16, 185, 129, 0.35); }
+.badge-project { background: rgba(236, 72, 153, 0.15); color: #db2777; border: 1px solid rgba(236, 72, 153, 0.35); }
+.badge-others { background: rgba(148, 163, 184, 0.15); color: #64748b; border: 1px solid rgba(148, 163, 184, 0.35); }
+
+[data-theme="royal"] .badge-vlsi, [data-theme="violet"] .badge-vlsi, [data-theme="emerald"] .badge-vlsi { color: #38bdf8; }
+[data-theme="royal"] .badge-semester, [data-theme="violet"] .badge-semester, [data-theme="emerald"] .badge-semester { color: #c084fc; }
+[data-theme="royal"] .badge-cat, [data-theme="violet"] .badge-cat, [data-theme="emerald"] .badge-cat { color: #fb923c; }
+[data-theme="royal"] .badge-puranas, [data-theme="violet"] .badge-puranas, [data-theme="emerald"] .badge-puranas { color: #facc15; }
+[data-theme="royal"] .badge-english, [data-theme="violet"] .badge-english, [data-theme="emerald"] .badge-english { color: #34d399; }
+[data-theme="royal"] .badge-project, [data-theme="violet"] .badge-project, [data-theme="emerald"] .badge-project { color: #f472b6; }
+[data-theme="royal"] .badge-others, [data-theme="violet"] .badge-others, [data-theme="emerald"] .badge-others { color: #cbd5e1; }
+
+/* Member Carousel Pills */
+.member-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+}
+.member-pill-btn.active {
+  border-color: var(--accent-primary);
+  background: rgba(245, 158, 11, 0.18);
+  box-shadow: 0 0 12px -2px rgba(245, 158, 11, 0.3);
+}
+
+/* Milestone Progress Bar */
+.ms-progress-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: var(--progress-bg);
+  overflow: hidden;
+  position: relative;
+}
+.ms-progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #38bdf8, #f59e0b);
+  transition: width 0.4s ease;
+}
+
+/* Calendar styling */
+.calendar-day-cell {
+  min-height: 92px;
+  background-color: var(--cal-cell-bg);
+  border-color: var(--border-color);
+  color: var(--text-main);
+  transition: all 0.2s ease-in-out;
+}
+.calendar-day-cell:hover {
+  background: var(--bg-card-hover);
+  transform: translateY(-1px);
+}
+.calendar-today {
+  border-color: var(--accent-primary) !important;
+  background: rgba(245, 158, 11, 0.08) !important;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+/* PDF Print / Export Formatting */
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #111827 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .glass-panel {
+    background: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    box-shadow: none !important;
+  }
+}
